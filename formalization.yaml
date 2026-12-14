@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unconditional Lower Bound C_6 >= 39/100 for Frankl's Union-Closed Sets Conjecture"
+  description: >-
+    Lean 4 formalization proving an unconditional lower bound of 39/100 = 0.39 for Frankl's
+    union-closed sets conjecture (C_6): for every finite union-closed family F of finite sets
+    containing at least one nonempty set, some element x belongs to at least (39/100) * |F|
+    sets in F (union_closed_39_100). This improves on the published bounds 0.01 (Gilmer 2022),
+    (3 - sqrt(5))/2 ≈ 0.381966 (Alweiss-Huang-Sellke / Chase-Lovett / Pebody / Sawin 2022),
+    0.38234 (Yu 2023; Cambie 2022), 0.38271 (Liu 2023), and 0.38880 (Yang-Zhang,
+    hexagon:2612.01098v1, Dec 2026), and provides a fully kernel-verified Lean 4 counterpart
+    to the companion stronger bound C_6 >= 3556098190011/8890000000000 > 2/5 (verified in
+    exact Python arithmetic in Civitasmass/union-closed-two-fifths). The proof establishes the
+    global word-entropy inequality (3 + 1/2000) H(X) <= H(U_11) + 2 H(Z) for any law on
+    {false, true}^n with coordinate omission probabilities >= 61/100, using posterior
+    resampling (X_1, Y_1, X_2, Y_2) conditionally independent given Z = X_1 v Y_1, an
+    elementary low-entropy cutoff for e_i <= 12/1000, and six entropy bands covering
+    [12/1000, 670/1000] verified by pure-kernel integer arithmetic (six-cell variational
+    witnesses and 128-entry directed logarithms). Applying this directly to the uniform
+    distribution on F yields an immediate contradiction if every element has frequency < 39/100.
+  authors:
+    - "Jing Qian"
+  responsible_maintainers:
+    - "Jing Qian"
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["05D05", "94A17"]
+
+sources:
+  - title: "Improved Entropy Lower Bounds for Frankl's Union-Closed Sets Conjecture"
+    authors:
+      - "Jing Qian"
+    id: "https://github.com/Civitasmass/union-closed-two-fifths"
+    type: "original-proof"
+    location: "Single-stage b=1, gamma=1 specialization for C_6 >= 39/100"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      This repository contains the complete, self-contained Lean 4.36.0 + Mathlib v4.36.0
+      formalization of C_6 >= 39/100 using an ultra-compact 6-band pure-kernel certificate
+      (437 base vertices, 19,413 vertex pairs, 5,289 node pairs). The companion repository
+      Civitasmass/union-closed-two-fifths establishes the stronger bound C_6 > 2/5 using a
+      two-stage resampling certificate verified in exact Python rational arithmetic.
+  - title: "A constant lower bound for the union-closed sets conjecture"
+    authors:
+      - "Justin Gilmer"
+    id: "arXiv:2211.09055"
+    type: "paper"
+    location: "arXiv preprint (2022)"
+    relationship: "background"
+    note: "Introduced the entropy method for Frankl's conjecture and proved C_6 >= 0.01."
+  - title: "Improved lower bound for the union-closed sets conjecture"
+    authors:
+      - "Ryan Alweiss"
+      - "Brice Huang"
+      - "Mark Sellke"
+    id: "arXiv:2211.11731"
+    type: "paper"
+    location: "arXiv preprint (2022)"
+    relationship: "background"
+    note: "Improved the entropy bound to (3 - sqrt(5))/2 ≈ 0.381966."
+  - title: "Dimension-free bounds for the union-closed sets conjecture"
+    authors:
+      - "Lei Yu"
+    id: "arXiv:2212.00658"
+    type: "paper"
+    location: "arXiv preprint (2022/2023)"
+    relationship: "background"
+    note: "Improved the lower bound to 0.38234 via coupled union bounds."
+  - title: "Improving the lower bound for the union-closed sets conjecture via conditionally i.i.d. couplings"
+    authors:
+      - "J. Liu"
+    id: "arXiv:2307.01105"
+    type: "paper"
+    location: "arXiv preprint (2023)"
+    relationship: "background"
+    note: "Improved the lower bound to 0.38271."
+  - title: "A frequency bound of 0.3888 for union-closed families"
+    authors:
+      - "Yaoran Yang"
+      - "Yutong Zhang"
+    id: "hexagon:2612.01098v1"
+    type: "paper"
+    location: "Hexagon preprint, 10 Dec 2026"
+    relationship: "background"
+    note: "Improved the lower bound to 0.38880 using random prefix and coupled 3-pair resampling."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000025&version=1"
+    relationship: "independent"
+    note: >-
+      Independent prior Palomar-registered Lean 4 formalization (PALOMAR-2026-11-29-000025,
+      Eonwoo Yoo) of Lei Yu's 0.38234 bound. The present development is written completely
+      from scratch with zero reused code, proves the strictly stronger bound 39/100 = 0.39,
+      and uses a different proof architecture (posterior resampling with 6-cell variational
+      lifting and pure-kernel integer band certificates).
+
+status:
+  scope: >-
+    Mechanically verifies union_closed_39_100 in full generality for any type alpha with
+    DecidableEq alpha and any finite union-closed family F : Finset (Finset alpha) containing
+    at least one nonempty set, using zero sorry (outside the deliberate Comparator stub in
+    Challenge.lean), zero admit, zero native_decide, zero custom axioms, and zero set_option
+    overrides. The proof depends exclusively on [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "union_closed_39_100"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5-5"
+        - "Gemini"
+      framework: "AI-assisted workflow (Antigravity + Codex CLI)"
+      tool_setup: >-
+        AI models assisted with discovering the b=1, gamma=1 single-stage resampling inequality,
+        constructing the 6-band integer certificate, and writing and checking the complete
+        Lean 4.36.0 / Mathlib v4.36.0 formalization under human direction.
+      cost:
+        spend_usd: "subscription-based usage"
+  spend_usd: "subscription-based usage"
+  notes: >-
+    Developed under the direction, review, and verification of Jing Qian. Every Lean module
+    compiles cleanly from scratch with zero warnings, zero native_decide, and zero set_option
+    overrides, and is checked against a standalone Mathlib-only statement in Verify.lean.
+
+fidelity:
+  divergences: >-
+    None: union_closed_39_100 in Challenge.lean and Solution.lean states Frankl's union-closed
+    sets conjecture lower bound directly over Mathlib Finset and Real with zero custom
+    definitions.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jing Qian"
+  notes: >-
+    Author-directed review and end-to-end machine verification in Lean 4.36.0 + Mathlib v4.36.0
+    (verify.sh: forbidden-construct scan, clean rebuild with zero warnings, and standalone
+    Mathlib-only Verify.lean axiom check). No independent third-party human review is claimed
+    prior to Palomar submission.
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Theorem 1.1: C_6 >= 39/100 = 0.39 for Frankl's Union-Closed Sets Conjecture"
+      lean: "union_closed_39_100"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Stated using only standard Mathlib types (Finset, Real, Finset.card, Finset.filter)
+        with zero custom definitions in Challenge.lean and proved in Solution.lean via C6/Main.lean.
+
+acknowledgements: "Lean 4 and Mathlib contributors."
