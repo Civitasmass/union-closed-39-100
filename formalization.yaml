@@ -43,7 +43,7 @@ sources:
     id: "https://github.com/Civitasmass/union-closed-39-100"
     type: "original-proof"
     location: "First presented in this repository (README.md, C6/Main.lean, C6/LowEntropy.lean, C6/CertData0.lean–CertData5.lean)"
-    relationship: "formalizes"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
       This repository is the first presentation of the single-stage (b=1, delta=1/2000) proof
@@ -57,7 +57,7 @@ sources:
     id: "https://github.com/Civitasmass/union-closed-two-fifths/tree/68e15872c4b0a2b4fbd2a7078f26b40411e5c085"
     type: "repository"
     location: "PROOF.md §§1–4, 6, 8–9 (commit 68e15872c4b0a2b4fbd2a7078f26b40411e5c085)"
-    relationship: "adapts"
+    relationship: "other"
     author_endorsement: "participated"
     note: >-
       Companion work by the same author proving the stronger bound
