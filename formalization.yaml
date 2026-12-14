@@ -10,16 +10,22 @@ project:
     sets in F (union_closed_39_100). This improves on the published bounds 0.01 (Gilmer 2022),
     (3 - sqrt(5))/2 ≈ 0.381966 (Alweiss-Huang-Sellke / Chase-Lovett / Pebody / Sawin 2022),
     0.38234 (Yu 2023; Cambie 2022), 0.38271 (Liu 2023), and 0.38880 (Yang-Zhang,
-    hexagon:2612.01098v1, Dec 2026), and provides a fully kernel-verified Lean 4 counterpart
-    to the companion stronger bound C_6 >= 3556098190011/8890000000000 > 2/5 (verified in
-    exact Python arithmetic in Civitasmass/union-closed-two-fifths). The proof establishes the
+    hexagon:2612.01098v1, Dec 2026), and is the first presentation of this single-stage
+    pure-kernel 39/100 proof, adapting the single-stage components of the author's companion
+    two-stage C_6 > 2/5 work (Civitasmass/union-closed-two-fifths). The proof establishes the
     global word-entropy inequality (3 + 1/2000) H(X) <= H(U_11) + 2 H(Z) for any law on
     {false, true}^n with coordinate omission probabilities >= 61/100, using posterior
-    resampling (X_1, Y_1, X_2, Y_2) conditionally independent given Z = X_1 v Y_1, an
-    elementary low-entropy cutoff for e_i <= 12/1000, and six entropy bands covering
-    [12/1000, 670/1000] verified by pure-kernel integer arithmetic (six-cell variational
-    witnesses and 128-entry directed logarithms). Applying this directly to the uniform
-    distribution on F yields an immediate contradiction if every element has frequency < 39/100.
+    resampling with two conditionally independent pairs (X_1, Y_1) and (X_2, Y_2) drawn from
+    (X, Y) | (X v Y = Z) (where conditioning on the common union Z can induce dependence within
+    each pair, while the two pairs are independent conditional on Z, and U_11 = X_1 v X_2). The
+    sitewise bound S_i >= (1/2000) e_i is proved in two branches: a low-entropy cutoff for
+    e_i <= 12/1000 combining analytic supporting-line and entropy estimates with directed
+    logarithm bounds (hbLo, quicklogLo, LOG2_HI) and exact integer checks proved by decide in
+    C6/LowEntropy.lean to establish the cutoff and the required 1/2000 margin, and six entropy
+    bands covering [12/1000, 670/1000] verified by pure-kernel integer arithmetic via decide
+    (six-cell variational witnesses and 128-entry directed logarithms). Applying the global
+    word inequality directly to the uniform distribution on F yields an immediate contradiction
+    if every element has frequency < 39/100.
   authors:
     - "Jing Qian"
   responsible_maintainers:
@@ -31,20 +37,36 @@ classification:
   msc2020: ["05D05", "94A17"]
 
 sources:
-  - title: "Improved Entropy Lower Bounds for Frankl's Union-Closed Sets Conjecture"
+  - title: "Unconditional Lower Bound C_6 >= 39/100 for Frankl's Union-Closed Sets Conjecture (Single-Stage Pure-Kernel Proof)"
     authors:
       - "Jing Qian"
-    id: "https://github.com/Civitasmass/union-closed-two-fifths"
+    id: "https://github.com/Civitasmass/union-closed-39-100"
     type: "original-proof"
-    location: "Single-stage b=1, gamma=1 specialization for C_6 >= 39/100"
-    relationship: "other"
+    location: "First presented in this repository (README.md, C6/Main.lean, C6/LowEntropy.lean, C6/CertData0.lean–CertData5.lean)"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      This repository contains the complete, self-contained Lean 4.36.0 + Mathlib v4.36.0
-      formalization of C_6 >= 39/100 using an ultra-compact 6-band pure-kernel certificate
-      (437 base vertices, 19,413 vertex pairs, 5,289 node pairs). The companion repository
-      Civitasmass/union-closed-two-fifths establishes the stronger bound C_6 > 2/5 using a
-      two-stage resampling certificate verified in exact Python rational arithmetic.
+      This repository is the first presentation of the single-stage (b=1, delta=1/2000) proof
+      of C_6 >= 39/100 and its ultra-compact 6-band pure-kernel certificate (437 base vertices,
+      19,413 vertex pairs, 5,289 node pairs), verified entirely in Lean 4.36.0's kernel with
+      zero native_decide. It adapts the single-stage components of the author's companion
+      two-stage C_6 > 2/5 work listed below.
+  - title: "A Second Posterior Resampling Bound for Union-Closed Families (C_6 > 2/5)"
+    authors:
+      - "Jing Qian"
+    id: "https://github.com/Civitasmass/union-closed-two-fifths/tree/68e15872c4b0a2b4fbd2a7078f26b40411e5c085"
+    type: "repository"
+    location: "PROOF.md §§1–4, 6, 8–9 (commit 68e15872c4b0a2b4fbd2a7078f26b40411e5c085)"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    note: >-
+      Companion work by the same author proving the stronger bound
+      C_6 >= 3556098190011/8890000000000 > 2/5 via two-stage posterior resampling (verified in
+      exact Python arithmetic and in Lean 4 with native_decide isolated to 64 band checks). The
+      present submission adapts the single-stage (b=1, no second resampling stage) posterior
+      resampling decomposition, low-entropy cutoff, barycentric grid refinement, six-cell
+      variational dual, and outward-rounded directed-logarithm framework from PROOF.md
+      §§1–4, 6, 8–9 into a standalone pure-kernel proof of C_6 >= 39/100.
   - title: "A constant lower bound for the union-closed sets conjecture"
     authors:
       - "Justin Gilmer"
@@ -71,10 +93,10 @@ sources:
     location: "arXiv preprint (2022/2023)"
     relationship: "background"
     note: "Improved the lower bound to 0.38234 via coupled union bounds."
-  - title: "Improving the lower bound for the union-closed sets conjecture via conditionally i.i.d. couplings"
+  - title: "Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling"
     authors:
-      - "J. Liu"
-    id: "arXiv:2307.01105"
+      - "Jingbo Liu"
+    id: "arXiv:2306.08824"
     type: "paper"
     location: "arXiv preprint (2023)"
     relationship: "background"
